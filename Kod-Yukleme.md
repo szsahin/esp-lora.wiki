@@ -238,7 +238,7 @@ Hata mesajlarının anlamı için: `firmware/platformio/lora-test/README.md`.
 |---------|-------|
 | `could not open port ... Permission denied` (Linux) | 1.2'deki udev kuralı eklenmedi veya kart yeniden takılmadı |
 | `could not open port ... Access is denied` / `PermissionError` (Windows) / `port busy` | Port başka programda açık: diğer monitörü, VS Code seri monitörünü, `dual_monitor`'ü kapat. **Bir port aynı anda tek programda açık olabilir.** |
-| `Failed to connect to ESP8266: Timed out waiting for packet header` | Daha düşük hız dene: `--upload-port ... ` ile birlikte `pio run ... -t upload` öncesi `platformio.ini`'de `upload_speed = 115200`. Olmazsa yükleme başlarken kart üzerindeki **FLASH** düğmesini basılı tut. |
+| `Failed to connect to ESP8266: Timed out waiting for packet header` | `platformio.ini`'de `upload_speed = 460800` satırını `115200` yapıp tekrar dene. Olmazsa yükleme başlarken (`Connecting...` yazısında) kart üzerindeki **FLASH** düğmesini basılı tut. |
 | Port hiç görünmüyor | Kablo sadece şarj kablosu olabilir (veri hattı yok) → başka kablo dene. Windows'ta CH340 sürücüsünü kur (2.1). |
 | `MAC:` satırı beklenenden farklı | Yanlış karta yüklüyorsun; portu değiştir. |
 | Monitörde anlamsız karakterler | Hız yanlış: `-b 115200`. Açılıştaki ilk birkaç bozuk karakter normaldir (ESP8266 açılış mesajı 74880 baud). |
