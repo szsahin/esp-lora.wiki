@@ -7,7 +7,8 @@
 | A | NodeMCU v3 (LoLin) | ESP8266EX, 4 MB flash | CH340 (1a86:7523) | Ai-Thinker Ra-02 (SX1278, 433 MHz) | 8c:aa:b5:16:4e:78 | `pci-0000:0b:00.0-usb-0:2:1.0-port0` |
 | B | NodeMCU v3 (LoLin) | ESP8266EX, 4 MB flash | CH340 (1a86:7523) | Ai-Thinker Ra-02 (SX1278, 433 MHz) | c8:2b:96:1b:b5:cb | `pci-0000:00:1a.0-usb-0:1.1:1.0-port0` |
 
-- **Verici** düğümde harici GPS modülü var, **alıcıda** yok. Hangi düğümün (A/B) verici olduğu: *belirlenecek*.
+- **A = alıcı**, **B = verici**. Harici GPS modülü verici olan **B**'ye takılır, A'da GPS yok.
+- Kartları fiziksel olarak ayırt etmek için kart üstü mavi LED (GPIO2 / D4) kullanılır: açılışta **A tek**, **B çift** yanıp söner; çalışırken B her gönderimde 2 kısa, A her alınan pakette 1 uzun yanar (ayrıntı: `firmware/platformio/lora-test/README.md`). NodeMCU'nun ikinci LED'i D0'da olduğu ve D0 Ra-02 RST'ye bağlı olduğu için kullanılmaz.
 - Kartlar PC'ye USB ile bağlı. `ttyUSB0/1` numaraları takıp çıkarmada yer değiştirebilir; yükleme ve izleme `/dev/serial/by-path/...` ile yapılır.
 
 ## Bağlantı çizimi
@@ -42,7 +43,7 @@
 
 > ⚠ GPS TX'i NodeMCU'nun **RX (GPIO3)** pinine bağlama. O pin USB-seri çip (CH340) ile paylaşılıyor; kart PC'ye bağlıyken yükleme ve seri izleme bozulur.
 
-Boşta kalan pinler: D3 (GPIO0), D4 (GPIO2, kart LED'i), RX/TX (USB seri), A0. Alıcıda D1 de boş.
+Boşta kalan pinler: D3 (GPIO0), RX/TX (USB seri), A0. D4 (GPIO2) kart LED'i olarak kullanılıyor. Alıcıda (A) D1 de boş.
 
 ```
   NodeMCU v3                 Ra-02 (SX1278)
