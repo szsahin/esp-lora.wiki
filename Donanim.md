@@ -4,7 +4,7 @@
 
 | Düğüm | Kart | MCU | USB-seri | LoRa modülü | MAC | PC portu (by-path) |
 |-------|------|-----|----------|-------------|-----|--------------------|
-| A | NodeMCU v3 (LoLin) | ESP8266EX, 4 MB flash | CH340 (1a86:7523) | Ai-Thinker Ra-02 (SX1278, 433 MHz) | 8c:aa:b5:16:4e:78 | `pci-0000:00:0b:00.0-usb-0:2:1.0-port0` |
+| A | NodeMCU v3 (LoLin) | ESP8266EX, 4 MB flash | CH340 (1a86:7523) | Ai-Thinker Ra-02 (SX1278, 433 MHz) | 8c:aa:b5:16:4e:78 | `pci-0000:0b:00.0-usb-0:2:1.0-port0` |
 | B | NodeMCU v3 (LoLin) | ESP8266EX, 4 MB flash | CH340 (1a86:7523) | Ai-Thinker Ra-02 (SX1278, 433 MHz) | c8:2b:96:1b:b5:cb | `pci-0000:00:1a.0-usb-0:1.1:1.0-port0` |
 
 > Kartlar PC'ye USB ile bağlı. `ttyUSB0/1` numaraları takıp çıkarmada yer değiştirebilir; yükleme ve izleme `/dev/serial/by-path/...` ile yapılır.
