@@ -11,6 +11,10 @@
 
 ## Ra-02 ↔ NodeMCU v3 bağlantısı
 
+[![NodeMCU v3 ↔ Ra-02 bağlantı çizimi](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/raw/branch/main/hardware/nodemcu-v3-ra02-wiring.png)](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/src/branch/main/hardware/nodemcu-v3-ra02-wiring.svg)
+
+*Çizim: [`hardware/nodemcu-v3-ra02-wiring.svg`](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/src/branch/main/hardware/nodemcu-v3-ra02-wiring.svg) · üretici script: [`tools/wiring_diagram.py`](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/src/branch/main/tools/wiring_diagram.py)*
+
 | Ra-02 pini | NodeMCU pini | ESP8266 GPIO | Görev | Not |
 |------------|--------------|--------------|-------|-----|
 | 3.3V | 3V3 | — | Besleme | **Sadece 3.3 V.** 5V / VIN'e bağlama, modül yanar. |
