@@ -36,7 +36,7 @@
 
 | GPS pini | NodeMCU pini | ESP8266 GPIO | Not |
 |----------|--------------|--------------|-----|
-| VCC | Vin (5V) | — | NEO-6M kartlarında regülatör var; 5V ile beslenir |
+| VCC | 3V3 | — | **3.3 V ile besle.** Bu modülün 3.3 V'ta çalıştığı doğrulandı; her NEO-6M kartında 5V regülatörü olmayabilir → Vin (5V) KULLANMA |
 | GND | GND | — | |
 | TX | **D1** | GPIO5 | `SoftwareSerial` RX, 9600 baud (NEO-6M varsayılanı) |
 | RX | — | — | Bağlı değil (GPS yapılandırması gerekirse D4'e bağlanabilir) |
@@ -59,7 +59,7 @@ Boşta kalan pinler: D3 (GPIO0), RX/TX (USB seri), A0. D4 (GPIO2) kart LED'i ola
                              ANT --> 433 MHz anten (IPEX)
 
   (sadece verici)            GPS
-  Vin (5V) --------------->  VCC
+  3V3      --------------->  VCC
   GND  ------------------->  GND
   D1 (GPIO5)  <------------  TX
 ```
@@ -89,6 +89,7 @@ SPI pinleri (D5/D6/D7) ESP8266 donanım SPI'ı olduğu için kodda ayrıca belir
 - **Lojik seviye:** ESP8266, SX1278 ve GPS çıkışı 3.3 V; seviye dönüştürücü gerekmez.
 - **Mekanik:** Ra-02 pad aralığı 2.0 mm, breadboard'a doğrudan oturmaz.
 - **Anten:** Anten takılı değilken TX yapmak PA'ya zarar verebilir. Anten 433 MHz için olmalı.
+- **GPS beslemesi:** 3V3 (NodeMCU regülatörü ~800 mA; ESP + Ra-02 + GPS toplamı ~200 mA altında). Çizimde hâlâ Vin (5V) görünüyor — GPS donanımda doğrulanınca çizim güncellenecek.
 - **GPS:** İlk konum (cold start) açık havada birkaç dakika sürebilir; iç mekânda fix alamayabilir.
 - **Masa testi:** İki düğüm aynı PC'de; aralarında en az 1 m bırak ve düşük güç kullan (bkz. [[LoRa Parametreleri|LoRa-Parametreleri]]).
 
