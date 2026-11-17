@@ -1,12 +1,35 @@
 # LoRa Parametreleri
 
+Donanım: Ai-Thinker **Ra-02** (SX1278), **433 MHz** bandı. (868 MHz modül DEĞİL — EU868 kullanılmıyor.)
+
+## Kullanılan değerler (firmware `lora-test`, commit 51857c8)
+
 | Parametre | Değer | Açıklama |
 |-----------|-------|----------|
-| Frekans | 868 MHz (EU868) | Türkiye için 863–870 MHz bandı |
-| Spreading Factor | | SF7–SF12 |
-| Bandwidth | | 125 / 250 / 500 kHz |
-| Coding Rate | | 4/5 – 4/8 |
-| TX gücü | | Yasal ERP sınırına dikkat |
-| Sync word | | |
+| Frekans | **434.0 MHz** | TR / Avrupa SRD bandı 433.05–434.79 MHz içinde, kenarlardan uzak |
+| Spreading Factor | **SF9** | SF7–SF12 arası; yüksek SF = daha uzun menzil, daha uzun airtime |
+| Bandwidth | **125 kHz** | SX1278: 7.8–500 kHz |
+| Coding Rate | **4/7** | 4/5 – 4/8 |
+| TX gücü | **10 dBm** (10 mW, iletken) | Yasal sınır ~10 mW **ERP** — anten kazancı eklenirse gücü düşür |
+| Sync word | **0x12** | Özel ağ (LoRaWAN 0x34 değil) |
+| Preamble | 8 sembol | RadioLib varsayılanı |
+| CRC | Açık | Hatalı paketler alıcıda "CRC hatası" olarak sayılır |
+| Gönderim aralığı | 5 sn | B (verici) → A (alıcı) |
+| Airtime | ~170 ms / paket | Görev döngüsü ≈ 170 / 5000 ≈ **%3.4** |
 
-Not: 868 MHz bandında görev döngüsü (duty cycle) sınırları geçerlidir.
+Kod sabitleri: `firmware/platformio/lora-test/src/main.cpp` (`FREQ_MHZ`, `BW_KHZ`, `SF`, `CR`, `SYNC_WORD`, `POWER_DBM`, `PREAMBLE`, `TX_INTERVAL_MS`).
+
+## Yasal çerçeve (433 MHz kısa mesafe cihazları)
+
+- Bant: **433.05–434.79 MHz** (ISM / SRD, lisanssız). Türkiye'de BTK'nın Kısa Mesafe Cihazları düzenlemesi, CEPT ERC/REC 70-03 ile uyumludur.
+- Güç: en fazla **10 mW ERP** (~10 dBm). Ra-02 en çok 20 dBm basabilir → **18–20 dBm kullanma**.
+- Görev döngüsü (duty cycle): 10 mW'da **≤ %10** (saatte ≤ 360 sn yayın). 1 mW (0 dBm) seviyesinde sınır yok.
+- Bizim yapılandırma: %3.4 → sınırın altında. SF veya paket boyu artarsa yeniden hesapla.
+- (Kesin güncel değerleri BTK mevzuatından teyit etmek gerekir.)
+
+## Parametre değişince kontrol listesi
+
+1. Airtime'ı yeniden hesapla (SF, BW, CR, payload boyu ile; ör. Semtech LoRa Calculator).
+2. `airtime / gönderim aralığı ≤ %10` olsun.
+3. İki düğümde de **aynı** frekans, SF, BW, CR ve sync word olmalı — biri farklıysa paket hiç gelmez.
+4. Değişikliği bu sayfaya ve "Testler ve Ölçümler" sayfasına yaz.
