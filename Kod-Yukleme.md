@@ -12,7 +12,7 @@ Kısaca: **PlatformIO kur → repoyu indir → kartı USB'ye tak → `pio run -e
 |------|-------|
 | Kart | NodeMCU v3 (ESP8266, USB-seri çip CH340) |
 | Araç | PlatformIO Core (CLI) — kütüphane ve kart paketlerini kendisi indirir |
-| Proje | `firmware/platformio/lora-test/` (her projenin kendi `platformio.ini` dosyası var) |
+| Projeler | `firmware/platformio/gps-lora/` (**güncel**: GPS + LoRa), `lora-test/` (radyo testi), `gps-test/` (GPS testi) — her projenin kendi `platformio.ini` dosyası var |
 | Ortamlar | `node_a` = **A, alıcı**   ·   `node_b` = **B, verici** |
 | Seri hız | 115200 baud |
 
@@ -85,6 +85,8 @@ ls -l /dev/serial/by-path/
 `platformio.ini` içindeki portlar bu bilgisayara göre `/dev/serial/by-path/...` olarak yazılı. **Farklı bilgisayarda / farklı USB yuvasında** bu yollar değişir; o zaman portu komutta ver (`--upload-port`, `-p`), aşağıya bak.
 
 ### 1.6 Derle ve yükle
+
+Aşağıdaki örnekler `lora-test` içindir; güncel firmware için klasörü `gps-lora` yap (komutlar aynı).
 
 ```bash
 cd firmware/platformio/lora-test
@@ -179,6 +181,8 @@ veya **Aygıt Yöneticisi → Bağlantı noktaları (COM ve LPT)** → `USB-SERI
 
 ### 2.6 Derle ve yükle
 
+Güncel firmware için klasör: `firmware\platformio\gps-lora` (komutlar aynı).
+
 ```powershell
 cd firmware\platformio\lora-test
 
@@ -208,9 +212,43 @@ pio device monitor -e node_a -p COM5
 
 (PlatformIO'nun Python ortamında `pyserial` hazır gelir; ayrıca kurmana gerek yok.)
 
+GPS izleme (A kartı, `gps-lora` yüklüyken):
+
+```powershell
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" tools\gps_monitor.py --port COM5
+```
+
 ---
 
-## 3. Beklenen çıktı (`lora-test`)
+## 3. GPS + LoRa (`gps-lora`) — yükle, dışarı çık, izle
+
+1. İki kartı da PC'ye tak, `firmware/platformio/gps-lora` klasöründe:
+   ```bash
+   pio run -e node_b -t upload     # B: verici + GPS (MAC c8:2b:96:1b:b5:cb)
+   pio run -e node_a -t upload     # A: alıcı     (MAC 8c:aa:b5:16:4e:78)
+   ```
+2. B'yi USB'den çıkar, powerbank'a tak, dışarı götür (GPS anteni gökyüzünü görsün). Kod kartta kalır.
+3. A PC'de kalır. Repo kökünde ayrı bir terminalde:
+   ```bash
+   ~/.platformio/penv/bin/python tools/gps_monitor.py                          # Linux (Hermes PC'sinde kısayol: gps-izle)
+   ~/.platformio/penv/bin/python tools/gps_monitor.py --ref 38.342700,38.276100 # mesafe A'nın konumuna göre
+   ```
+   Windows: `... python.exe tools\gps_monitor.py --port COM5`
+4. Ctrl+C ile çık; özet yazılır, kayıt `logs/gps-*.csv` dosyasındadır.
+
+B'nin LED'i her 5 sn'de: **1 uzun** = fix var · **2 kısa** = fix yok (bekle) · **4 hızlı** = GPS'ten veri yok (kablo).
+`gps-izle` çıktısında **zayıf** yazan satırlar (uydu < 5 veya HDOP > 3) güvenilmez konumlardır, mesafeye katılmaz.
+
+```
+16:22:43 #32    FIX 38.342611,38.276337 alt  943 m | uydu  7 HDOP  1.3 | mesafe     14 m | RSSI -110.0 dBm SNR   7.5 | UTC 13:22:43
+16:24:15 #15    zayıf 38.344872,38.275087 alt  980 m | uydu  0 HDOP 25.5 | güvenilmez, mesafe yok | RSSI  -94.0 dBm SNR  12.8 | UTC 13:24:15
+```
+
+Ayrıntı (paket formatı, hata durumları): `firmware/platformio/gps-lora/README.md`.
+
+---
+
+## 4. Beklenen çıktı (`lora-test`)
 
 ```
 [A] === Ra-02 test | rol: ALICI | 434.000 MHz SF9 BW125 CR4/7 10 dBm ===
@@ -232,7 +270,7 @@ Hata mesajlarının anlamı için: `firmware/platformio/lora-test/README.md`.
 
 ---
 
-## 4. Sorun giderme
+## 5. Sorun giderme
 
 | Belirti | Çözüm |
 |---------|-------|
@@ -243,14 +281,18 @@ Hata mesajlarının anlamı için: `firmware/platformio/lora-test/README.md`.
 | `MAC:` satırı beklenenden farklı | Yanlış karta yüklüyorsun; portu değiştir. |
 | Monitörde anlamsız karakterler | Hız yanlış: `-b 115200`. Açılıştaki ilk birkaç bozuk karakter normaldir (ESP8266 açılış mesajı 74880 baud). |
 | `RegVersion = 0x00 / 0xFF`, `DIO0 kesmesi gelmedi` | Kablolama; bkz. [[Donanım|Donanim]] ve proje README'si |
+| `gps-izle`: `fix yok`, uydu 0–3 | GPS anteni gökyüzünü görmüyor; açık havada 1–5 dk bekle |
+| `gps-izle`: `GPS VERİSİ YOK` / B'de 4 hızlı yanıp sönme | GPS TX → D1, 3V3, GND kablosu |
+| `gps-izle`: "B yeniden başlamış" | Powerbank/kablo kesintisi |
 | Windows'ta `pio` bulunamadı | 2.2'deki PATH adımı yapılmadı; ya da tam yolu kullan: `& "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" ...` |
 
 ---
 
-## 5. Bu bilgisayardaki kurulum (Hermes)
+## 6. Bu bilgisayardaki kurulum (Hermes)
 
 Referans için, Hermes'in kullandığı makinede:
 
 - PlatformIO: `~/.local/share/pio-venv/bin/pio` (venv, PlatformIO 6.2.0)
 - Kart paketleri: espressif8266 4.2.1, RadioLib 7.8.1 (`platformio.ini`'de sabit)
 - İki kartı birlikte izleme kısayolu: `lora-izle` (= `tools/dual_monitor.py`)
+- GPS izleme kısayolu: `gps-izle` (= `tools/gps_monitor.py`)
