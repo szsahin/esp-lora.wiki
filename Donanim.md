@@ -8,7 +8,7 @@
 | B | NodeMCU v3 (LoLin) | ESP8266EX, 4 MB flash | CH340 (1a86:7523) | Ai-Thinker Ra-02 (SX1278, 433 MHz) | c8:2b:96:1b:b5:cb | `pci-0000:00:1a.0-usb-0:1.1:1.0-port0` |
 
 - **A = alıcı**, **B = verici**. Harici GPS modülü verici olan **B**'ye takılır, A'da GPS yok.
-- Kartları fiziksel olarak ayırt etmek için kart üstü mavi LED (GPIO2 / D4) kullanılır: açılışta **A tek**, **B çift** yanıp söner; çalışırken B her gönderimde 2 kısa, A her alınan pakette 1 uzun yanar (ayrıntı: `firmware/platformio/lora-test/README.md`). NodeMCU'nun ikinci LED'i D0'da olduğu ve D0 Ra-02 RST'ye bağlı olduğu için kullanılmaz.
+- Kartları fiziksel olarak ayırt etmek için kart üstü mavi LED (GPIO2 / D4) kullanılır: açılışta **A tek**, **B çift** yanıp söner; çalışırken B her gönderimde 2 kısa, A her alınan pakette 1 uzun yanar (güncel firmware `gps-lora`'da B'nin deseni fix durumunu da gösterir; ayrıntı: `firmware/platformio/gps-lora/README.md`). NodeMCU'nun ikinci LED'i D0'da olduğu ve D0 Ra-02 RST'ye bağlı olduğu için kullanılmaz.
 - Kartlar PC'ye USB ile bağlı. `ttyUSB0/1` numaraları takıp çıkarmada yer değiştirebilir; yükleme ve izleme `/dev/serial/by-path/...` ile yapılır.
 
 ## Bağlantı çizimi
@@ -33,6 +33,9 @@
 | ANT (1, IPEX) | — | — | Anten | **433 MHz anten takılmadan yayın yapma.** |
 
 ## GPS ↔ NodeMCU v3 (yalnızca verici)
+
+Modül: **NEO-6M**, harici aktif anten (u.FL). 17.11.2026'da donanımda doğrulandı: NMEA veri akışı checksum hatasız, dış mekânda 7 uydu / HDOP 1.3 ile fix.
+
 
 | GPS pini | NodeMCU pini | ESP8266 GPIO | Not |
 |----------|--------------|--------------|-----|
@@ -89,8 +92,9 @@ SPI pinleri (D5/D6/D7) ESP8266 donanım SPI'ı olduğu için kodda ayrıca belir
 - **Lojik seviye:** ESP8266, SX1278 ve GPS çıkışı 3.3 V; seviye dönüştürücü gerekmez.
 - **Mekanik:** Ra-02 pad aralığı 2.0 mm, breadboard'a doğrudan oturmaz.
 - **Anten:** Anten takılı değilken TX yapmak PA'ya zarar verebilir. Anten 433 MHz için olmalı.
-- **GPS beslemesi:** 3V3 (NodeMCU regülatörü ~800 mA; ESP + Ra-02 + GPS toplamı ~200 mA altında). Çizimde hâlâ Vin (5V) görünüyor — GPS donanımda doğrulanınca çizim güncellenecek.
-- **GPS:** İlk konum (cold start) açık havada birkaç dakika sürebilir; iç mekânda fix alamayabilir.
+- **GPS beslemesi:** 3V3 (NodeMCU regülatörü ~800 mA; ESP + Ra-02 + GPS toplamı ~200 mA altında).
+- **GPS:** İlk konum (cold start) açık havada 1–5 dk sürebilir; iç mekânda fix alınamadı (yalnızca saat geldi). Sinyal kaybında NEO-6M birkaç saniye tahmini (hatalı) konum verir — HDOP > 3 veya uydu < 5 olan konumlara güvenme.
+- **Powerbank:** B dışarıda powerbank ile çalıştı. Bazı powerbank'lar düşük akımda kapanır/kesilir; ilk testte B birkaç kez yeniden başladı.
 - **Masa testi:** İki düğüm aynı PC'de; aralarında en az 1 m bırak ve düşük güç kullan (bkz. [[LoRa Parametreleri|LoRa-Parametreleri]]).
 
 ## Kablolama kontrolü
