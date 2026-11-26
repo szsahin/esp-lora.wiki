@@ -68,7 +68,7 @@ pio --version
 ### 1.4 Repoyu indir (bir kere)
 
 ```bash
-git clone https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora.git
+git clone https://github.com/szsahin/esp-lora.git
 cd esp-lora
 ```
 
@@ -157,7 +157,7 @@ Kontrol: `pio --version`
 
 ```powershell
 cd $env:USERPROFILE\Documents
-git clone https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora.git
+git clone https://github.com/szsahin/esp-lora.git
 cd esp-lora
 ```
 
@@ -166,7 +166,7 @@ Sonraki güncellemeler için: `git pull`
 
 ### 2.4 Repoyu indir — git olmadan (ZIP)
 
-[Repo sayfasında](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora) (giriş yapmış olarak) **Code / İndir → ZIP** ile indir ve bir klasöre çıkar. Güncellemek için tekrar indirmen gerekir.
+[Repo sayfasında](https://github.com/szsahin/esp-lora) (giriş yapmış olarak) **Code / İndir → ZIP** ile indir ve bir klasöre çıkar. Güncellemek için tekrar indirmen gerekir.
 
 ### 2.5 COM portlarını bul
 
