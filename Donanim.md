@@ -13,9 +13,9 @@
 
 ## Bağlantı çizimi
 
-[![NodeMCU v3 ↔ Ra-02 + GPS bağlantı çizimi](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/raw/branch/main/hardware/nodemcu-v3-ra02-wiring.png)](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/src/branch/main/hardware/nodemcu-v3-ra02-wiring.svg)
+[![NodeMCU v3 ↔ Ra-02 + GPS bağlantı çizimi](https://raw.githubusercontent.com/szsahin/esp-lora/main/hardware/nodemcu-v3-ra02-wiring.png)](https://github.com/szsahin/esp-lora/blob/main/hardware/nodemcu-v3-ra02-wiring.svg)
 
-*Çizim: [`hardware/nodemcu-v3-ra02-wiring.svg`](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/src/branch/main/hardware/nodemcu-v3-ra02-wiring.svg) · üretici script: [`tools/wiring_diagram.py`](https://tbx.ofis.cmvteknoloji.com:10443/gitea/MB/esp-lora/src/branch/main/tools/wiring_diagram.py)*
+*Çizim: [`hardware/nodemcu-v3-ra02-wiring.svg`](https://github.com/szsahin/esp-lora/blob/main/hardware/nodemcu-v3-ra02-wiring.svg) · üretici script: [`tools/wiring_diagram.py`](https://github.com/szsahin/esp-lora/blob/main/tools/wiring_diagram.py)*
 
 ## Ra-02 ↔ NodeMCU v3 (her iki düğüm)
 
