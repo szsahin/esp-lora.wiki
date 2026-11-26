@@ -72,7 +72,6 @@ git clone https://github.com/szsahin/esp-lora.git
 cd esp-lora
 ```
 
-Repo private olduğu için kullanıcı adı ve şifre sorar (Gitea hesabın; 2FA açıksa şifre yerine Gitea **Ayarlar → Uygulamalar** sayfasından oluşturduğun access token).
 Sonraki güncellemeler için: `git pull`
 
 ### 1.5 Portları bul
@@ -129,7 +128,7 @@ pio device monitor -p /dev/ttyUSB0 -b 115200
 1. **Python 3** — <https://www.python.org/downloads/>
    Kurulumun ilk ekranında **"Add python.exe to PATH"** kutusunu işaretle.
 2. **Git for Windows** — <https://git-scm.com/download/win> (varsayılan seçeneklerle kur).
-   Git kurmak istemezsen repoyu Gitea sayfasından ZIP olarak da indirebilirsin (2.4).
+   Git kurmak istemezsen repoyu GitHub sayfasından ZIP olarak da indirebilirsin (2.4).
 3. **CH340 sürücüsü** — Windows çoğu zaman kendisi kurar. Kartı takınca **Aygıt Yöneticisi → Bağlantı noktaları (COM ve LPT)** altında `USB-SERIAL CH340 (COMx)` görünmüyorsa üreticinin sürücüsünü kur: <https://www.wch-ic.com/downloads/CH341SER_EXE.html>
 
 ### 2.2 PlatformIO kurulumu (bir kere)
@@ -161,7 +160,6 @@ git clone https://github.com/szsahin/esp-lora.git
 cd esp-lora
 ```
 
-İlk seferde Git bir oturum açma penceresi gösterir: Gitea kullanıcı adın ve şifren (2FA varsa access token).
 Sonraki güncellemeler için: `git pull`
 
 ### 2.4 Repoyu indir — git olmadan (ZIP)
