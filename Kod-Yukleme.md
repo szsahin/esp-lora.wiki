@@ -166,7 +166,7 @@ Sonraki güncellemeler için: `git pull`
 
 ### 2.4 Repoyu indir — git olmadan (ZIP)
 
-[Repo sayfasında](https://github.com/szsahin/esp-lora) (giriş yapmış olarak) **Code / İndir → ZIP** ile indir ve bir klasöre çıkar. Güncellemek için tekrar indirmen gerekir.
+[Repo sayfasında](https://github.com/szsahin/esp-lora) **Code / İndir → ZIP** ile indir ve bir klasöre çıkar. Güncellemek için tekrar indirmen gerekir.
 
 ### 2.5 COM portlarını bul
 
